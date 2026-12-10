@@ -1,0 +1,23 @@
+# Opsi Buildroot kelompok, ditambahkan setelah `make qemu_x86_64_defconfig`:
+#   cat ../tahap2/buildroot-options.fragment >> .config && make olddefconfig
+# Setelah itu cek di `make menuconfig` bahwa semua opsi di bawah masih aktif.
+# Kalau `olddefconfig` menghapus suatu opsi, ada dependensi yang belum terpenuhi
+# (misalnya opsi toolchain), cari opsinya dengan menekan / di menuconfig.
+#
+# Opsi ini adalah patokan dan belum diuji; sesuaikan dengan versi Buildroot yang dipakai
+# dan dengan "tabel kelompok" di PDF.
+
+# --- A4: kustomisasi ---
+BR2_TARGET_GENERIC_HOSTNAME="kontaineros"
+# Banner login (menjadi /etc/issue). Ganti ISI_TOKEN_KELOMPOK dengan token dari PDF/aslab.
+BR2_TARGET_GENERIC_ISSUE="KontainerOS Mini - Kelompok 3 - token: ISI_TOKEN_KELOMPOK"
+BR2_ROOTFS_OVERLAY="$(TOPDIR)/../tahap2/overlay"
+BR2_ROOTFS_USERS_TABLES="$(TOPDIR)/../tahap2/users-table"
+
+# --- A3: paket (minimal 3, sesuaikan dengan tabel kelompok) ---
+BR2_PACKAGE_RUNC=y
+BR2_PACKAGE_IPROUTE2=y
+BR2_PACKAGE_LIBCGROUP=y
+
+# Sistem init: BusyBox init adalah bawaan qemu_x86_64_defconfig.
+# Pastikan lewat: menuconfig -> System configuration -> Init system.

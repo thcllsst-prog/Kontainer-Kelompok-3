@@ -1,0 +1,31 @@
+#!/bin/sh
+# Skrip yang berjalan otomatis saat boot (BusyBox init menjalankan skrip S?? berurutan).
+# Menulis catatan boot ke /var/log/kontaineros-boot.log sebagai bukti skrip berjalan.
+
+LOG=/var/log/kontaineros-boot.log
+
+case "$1" in
+	start)
+		{
+			echo "== KontainerOS Mini: skrip boot berjalan =="
+			echo "Waktu     : $(date)"
+			echo "Hostname  : $(hostname)"
+			echo "Kernel    : $(uname -r)"
+			echo "Pengguna  : $(id)"
+		} > "$LOG" 2>&1
+		echo "kontaineros: catatan boot ditulis ke $LOG"
+		;;
+	stop)
+		echo "kontaineros: berhenti"
+		;;
+	restart|reload)
+		"$0" stop
+		"$0" start
+		;;
+	*)
+		echo "Pemakaian: $0 {start|stop|restart}"
+		exit 1
+		;;
+esac
+
+exit 0

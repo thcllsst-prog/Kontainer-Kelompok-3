@@ -1,0 +1,5 @@
+# Format makeusers (manual Buildroot, bagian "Makeusers syntax"):
+# username uid group gid password home shell groups comment
+# uid dan gid -1 = dipilih otomatis; "=" di depan password = teks biasa; "-" pada groups = tidak ada grup tambahan.
+# Cek ulang format ini pada versi Buildroot yang dipakai. Ganti kata sandi sebelum dipakai.
+dev -1 dev -1 =ganti-kata-sandi-ini /home/dev /bin/sh - Pengguna non-root KontainerOS
