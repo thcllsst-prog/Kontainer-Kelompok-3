@@ -1,6 +1,6 @@
 # A3: Rootfs dan Paket (Tahap 2 Buildroot)
 
-Penanggung jawab: Nur Fakhira (NIM 261181004)
+Penanggung jawab: Nur fadilah (NIM 251011115)
 
 ## Info dasar
 - Versi Buildroot: ISI_DENGAN_VERSI_KELOMPOK
