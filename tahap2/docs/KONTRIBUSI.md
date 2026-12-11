@@ -5,7 +5,7 @@
 
 | Nama | NIM | Akun GitHub | Tim | Tugas yang dikerjakan | Bukti (commit / berkas) |
 |---|---|---|---|---|---|
-| Siti Fauziah Amalia | 251011031 | ISI | A1 Builder | ISI | ISI |
+| Siti Fauziah Amalia | 251011031 | stfauziahamalia | A1 Builder | Menyiapkan lingkungan (VirtualBox, Ubuntu, alat build); mengambil Buildroot dan memilih versi 2026.11; menjalankan build pertama dari defconfig QEMU (sempat terhenti karena disk penuh, lalu dilanjutkan); membuktikan sistem bisa boot di QEMU (login root); menyimpan defconfig kelompok ke tahap2/defconfig; menulis dan menguji run.sh, lalu menguji dari clone repo yang bersih; menulis .gitignore; mencatat perintah yang dipakai | tahap2/defconfig, .gitignore, build.log, screenshot boot QEMU, commit `git log --author="streak"` |
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menyiapkan lingkungan, menjalankan build pertama dari defconfig QEMU, menyimpan defconfig, mengetes run.sh, mencatat perintah yang di pakai | defconfig, run.sh, docs/CATATAN-A1.md |
 
 ## Catatan kendala dan pembelajaran
