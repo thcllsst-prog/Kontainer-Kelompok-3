@@ -5,7 +5,7 @@
 
 | Nama | NIM | Akun GitHub | Tim | Tugas yang dikerjakan | Bukti (commit / berkas) |
 |---|---|---|---|---|---|
-| ISI | ISI | ISI | A1 Builder | ISI | ISI |
+| Siti Fauziah Amalia | 251011031 | ISI | A1 Builder | ISI | ISI |
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menyiapkan lingkungan, menjalankan build pertama dari defconfig QEMU, menyimpan defconfig, mengetes run.sh, mencatat perintah yang di pakai | defconfig, run.sh, docs/CATATAN-A1.md |
 
 ## Catatan kendala dan pembelajaran
