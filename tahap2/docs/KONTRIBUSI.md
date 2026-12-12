@@ -9,6 +9,7 @@
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menyiapkan lingkungan, menjalankan build pertama dari defconfig QEMU, menyimpan defconfig, mengetes run.sh, mencatat perintah yang di pakai | defconfig, run.sh, docs/CATATAN-A1.md |
 | Nia Ramadhani | 251011046 | NiaRamadhaniWajoo | A2 Kernel | Menganalisis konfigurasi kernel bawaan QEMU x86_64 (Linux 6.18.7); mematikan fitur yang tidak dipakai di QEMU dalam 6 putaran (sound, hwmon, VHOST, Surface, USB, HID, SATA, Ethernet, filesystem jaringan dan khusus) dengan uji boot tiap putaran; ukuran kernel turun dari 6.644.736 menjadi 5.972.992 byte (hemat 10,11%); memastikan modul, cgroup, devtmpfs, virtio, dan ext4 tetap aktif untuk Bagian B; mencatat fitur dan alasannya. Perintah build dijalankan di VM A1 | tahap2/kernel/linux.config, tahap2/kernel/catatan.md, commit `git log --author="AKUN-GITHUB-MU"` | 
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menerapkan bahan A3 dan A4, build ulang (C++ dan libcgroup aktif), memperbaiki path overlay, menguji runc, ip, dan cgroup v2 di QEMU, menyimpan defconfig terbaru | tahap2/defconfig, docs/CATATAN-A1.md | 
+| Siti Fauziah Amalia | 251011031 | stfauziahamalia | A2 Kernel (membantu) | Membantu A2: menjalankan perintah build kernel (make linux-menuconfig, make, pengukuran ukuran bzImage) di VM A1 sesuai konfigurasi yang disiapkan A2, lalu menguji boot hasilnya di QEMU | build.log di VM A1, ukuran bzImage sebelum dan sesudah, screenshot boot QEMU |
 
 ## Catatan kendala dan pembelajaran
 
