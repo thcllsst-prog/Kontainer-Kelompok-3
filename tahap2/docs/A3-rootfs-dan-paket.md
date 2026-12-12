@@ -1,6 +1,6 @@
 # A3: Rootfs dan Paket (Tahap 2 Buildroot)
 
-Penanggung jawab: Nur fadilah (NIM 251011115)
+Penanggung jawab: Nur fadillah (NIM 251011115)
 
 ## Info dasar
 - Versi Buildroot: ISI_DENGAN_VERSI_KELOMPOK
@@ -25,9 +25,13 @@ Kernel tidak boleh mematikan dukungan modul (`CONFIG_MODULES`), namespace, dan c
 
 | Perintah | Hasil | Bukti |
 |---|---|---|
-| `runc --version` | ISI | screenshot |
-| `ip a` | ISI | screenshot |
-| perintah libcgroup | ISI | screenshot |
+| `runc --version` | runc version 1.5.3 | <img width="817" height="517" alt="runc --version" src="https://github.com/user-attachments/assets/632c6398-33f4-471d-bf5a-57161181a634" /> |
+| `ip a` | Muncul `lo` dan `eth0` (10.0.2.15) | <img width="763" height="501" alt="ip a" src="https://github.com/user-attachments/assets/84be8f6d-730b-4d6a-9f61-67f2a9171100" /> |
+| `cgget -h` | Muncul bantuan cgget, libcgroup terpasang | <img width="760" height="501" alt="cgget -h" src="https://github.com/user-attachments/assets/fbd257e1-9155-4d8f-ae08-6391c712ac20" /> |
+
+## Pembagian kerja
+- Pemilihan paket, alasan, dan penulisan catatan A3: Nur Fadillah
+- Pengujian di QEMU dan screenshot: Nirga, dilanjutkan dari proses yang dimulai di laptop Nur Fadillah
 
 ## Masalah yang muncul
 - (isi kalau ada)
