@@ -1,24 +1,18 @@
-#!/usr/bin/env bash
-# Menjalankan sistem Buildroot hasil build di QEMU dengan satu perintah.
-# Pemakaian:  ./run.sh            (keluar dari QEMU: tekan Ctrl+A lalu X)
-# Variabel:   BR_DIR=/path/ke/buildroot ./run.sh
+#!/bin/sh
+# run.sh - satu perintah untuk menjalankan sistem Kelompok 3 di QEMU.
+# Pemilik: A1
 #
-# Perintah ini mengikuti board/qemu/x86_64/readme.txt di folder Buildroot.
-# Bandingkan dengan berkas itu pada versi Buildroot yang dipakai, karena bisa berbeda.
-set -euo pipefail
+# Folder Buildroot dianggap ada di ~/buildroot.
+# Kalau letaknya berbeda, jalankan dengan:
+#   BUILDROOT_DIR=/jalur/ke/buildroot ./run.sh
 
-BR_DIR="${BR_DIR:-$(cd "$(dirname "$0")/../buildroot" && pwd)}"
-IMG="$BR_DIR/output/images"
+BUILDROOT_DIR="${BUILDROOT_DIR:-$HOME/buildroot}"
+SKRIP="$BUILDROOT_DIR/output/images/start-qemu.sh"
 
-for f in bzImage rootfs.ext2; do
-	[ -f "$IMG/$f" ] || { echo "Berkas $IMG/$f tidak ada. Jalankan build dulu." >&2; exit 1; }
-done
+if [ ! -x "$SKRIP" ]; then
+  echo "Tidak menemukan $SKRIP"
+  echo "Pastikan build Buildroot sudah selesai (make) dan folder benar."
+  exit 1
+fi
 
-exec qemu-system-x86_64 \
-	-M pc \
-	-m 512 \
-	-kernel "$IMG/bzImage" \
-	-drive file="$IMG/rootfs.ext2",if=virtio,format=raw \
-	-append "rootwait root=/dev/vda console=ttyS0" \
-	-nographic \
-	-net nic,model=virtio -net user
+exec "$SKRIP"
