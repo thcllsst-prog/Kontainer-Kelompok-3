@@ -7,13 +7,38 @@
 |---|---|---|---|---|---|
 | Siti Fauziah Amalia | 251011031 | stfauziahamalia | A1 Builder | Menyiapkan lingkungan (VirtualBox, Ubuntu, alat build); mengambil Buildroot dan memilih versi 2026.11; menjalankan build pertama dari defconfig QEMU (sempat terhenti karena disk penuh, lalu dilanjutkan); membuktikan sistem bisa boot di QEMU (login root); menyimpan defconfig kelompok ke tahap2/defconfig; menulis dan menguji run.sh, lalu menguji dari clone repo yang bersih; menulis .gitignore; mencatat perintah yang dipakai | tahap2/defconfig, .gitignore, build.log, screenshot boot QEMU, commit `git log --author="streak"` |
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menyiapkan lingkungan, menjalankan build pertama dari defconfig QEMU, menyimpan defconfig, mengetes run.sh, mencatat perintah yang di pakai | defconfig, run.sh, docs/CATATAN-A1.md |
+| Nia Ramadhani | 251011046 | NiaRamadhaniWajoo | A2 Kernel | Menganalisis konfigurasi kernel bawaan QEMU x86_64 (Linux 6.18.7); mematikan fitur yang tidak dipakai di QEMU dalam 6 putaran (sound, hwmon, VHOST, Surface, USB, HID, SATA, Ethernet, filesystem jaringan dan khusus) dengan uji boot tiap putaran; ukuran kernel turun dari 6.644.736 menjadi 5.972.992 byte (hemat 10,11%); memastikan modul, cgroup, devtmpfs, virtio, dan ext4 tetap aktif untuk Bagian B; mencatat fitur dan alasannya. Perintah build dijalankan di VM A1 | tahap2/kernel/linux.config, tahap2/kernel/catatan.md, commit `git log --author="AKUN-GITHUB-MU"` | 
 
 ## Catatan kendala dan pembelajaran
+
+# A1: Kendala dan pembelajaran
 - Build sempat terhenti di tengah jalan, lalu dilanjutkan dengan make -j2 2>&1 | tee -a build.log
 - git clone sempat gagal karena memiliki link repo yang salah dan passsword akun, bukan token. Di perbaiki dengan link repo asli dan Personal Acces Token
 - git commit sempat bilang "nothing to commit" karena defconfig dan run.sh sudah ada di repo
+
+# A2: Kendala dan Pembelajaran
+
+## Kendala
+
+| Kendala | Cara mengatasi |
+|---|---|
+| Build dijalankan di VM A1, bukan di mesin A2. | Pekerjaan dipecah per putaran; hasil (angka byte dan screenshot) dikirim balik untuk dicatat. |
+| Screenshot menuconfig pertama tidak terbaca. | Dikirim ulang sebagai lampiran gambar biasa. |
+| Putaran 6: ukuran tetap 5.972.992 byte dan `uname -a` tetap `#6`, dikira perubahan tidak tersimpan. | Dicek dengan `grep` pada `.config`: opsi sudah `is not set`. Penyebabnya, isi kedua menu sudah nonaktif sejak konfigurasi bawaan, jadi tidak ada kode yang berubah. |
+| `git diff` menampilkan baris yang tidak diubah langsung (`MODULES` pindah posisi, muncul `SCSI`, `PTP_1588_CLOCK`). | `make linux-update-defconfig` menyusun ulang urutan dan menulis eksplisit opsi yang sebelumnya ikut menyala otomatis. Fitur penting dicek satu per satu dan masih ada. |
+| `linux.config` tersimpan di dalam folder Buildroot, bukan di repo. | Disalin ke `tahap2/kernel/`; A1 mengarahkan **Configuration file path** ke berkas itu. Folder `buildroot` dan repo harus berdampingan. |
+
+Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan opsi namespace (misalnya `USER_NS`) perlu dicek bila dibutuhkan.
+
+## Pembelajaran
+
+1. Opsi kernel bernilai `y` (masuk ke `bzImage`), `m` (modul), atau tidak dibangun; mengecilkan kernel berarti mematikan opsi yang tidak dipakai.
+2. Matikan satu kelompok fitur per putaran dan uji boot tiap kali, agar penyebab masalah langsung ketahuan.
+3. Nomor build di `uname -a` (`#4`, `#5`, `#6`) naik setiap kernel dikompilasi ulang; nomor sama berarti tidak ada kode yang berubah.
+4. Keputusan didasarkan pada perintah QEMU di `readme.txt`: disk dan jaringan memakai virtio, jadi SATA dan Ethernet fisik aman dimatikan.
+5. Konfigurasi bawaan Buildroot sudah ramping, sehingga penghematan 10,11% sudah mendekati batas aman.
   
 ## Penggunaan alat bantu AI (wajib dideklarasikan)
 - Dibantu Claude untuk menjelaskan langkah git (clone, config, commit, push), membaca peran error di terminal, dan merapikan catatan perintah. Menjalankan build Buildroot, menyimpan defconfig, dan menguji boot di QEMU dikerjakan sendiri.
 
-
+- Claude (Anthropic) dipakai sebagai bantuan belajar dan penyusunan catatan. Semua perubahan dijalankan dan diuji sendiri di VM.
