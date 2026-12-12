@@ -11,6 +11,7 @@
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menerapkan bahan A3 dan A4, build ulang (C++ dan libcgroup aktif), memperbaiki path overlay, menguji runc, ip, dan cgroup v2 di QEMU, menyimpan defconfig terbaru | tahap2/defconfig, docs/CATATAN-A1.md | 
 | Siti Fauziah Amalia | 251011031 | stfauziahamalia | A1 Builder | menjalankan perintah build dan uji boot untuk A2 (6 putaran: make linux-menuconfig, make linux-rebuild, ukur bzImage, uji QEMU); mengarahkan defconfig ke tahap2/kernel/linux.config dan memverifikasi hasil build 5.972.992 byte | commit A1: arahkan konfigurasi kernel ke tahap2/kernel/linux.config, tahap2/defconfig (versi baru), screenshot stat dan uname -a di tahap2/docs/ |
 | Nadilla Rahma Idris | 251011019 | ndilla019 | A4 Kustomisasi | Membuat folder `overlay/` berisi skrip boot `S99kontaineros` yang mencatat info boot (waktu, hostname, kernel, pengguna) ke `/var/log/kontaineros-boot.log`; membuat `users-table` untuk pengguna non-root `dev` (format `makeusers`); menyiapkan opsi hostname `kelompok3`, banner login, `BR2_ROOTFS_OVERLAY`, dan `BR2_ROOTFS_USERS_TABLES`; menguji hasil build di QEMU (banner muncul, skrip boot jalan, `dev` bukan root dan ditolak saat membaca `/etc/shadow`); memperbaiki skrip boot yang sempat `Permission denied` dengan memberi izin eksekusi lalu build ulang | `tahap2/overlay/`, `tahap2/users-table`, screenshot boot QEMU, screenshot `whoami`/`id` dan `/etc/shadow`, commit `git log --author="streak"`|
+| Nur Fadillah | 251011115 | nurfadillah9229-rgb | A3 Rootfs dan paket | Memastikan sistem init (BusyBox init); memilih paket sesuai use case container: runc, iproute2, libcgroup (beserta libcgroup tools); mencatat nama opsi Buildroot, fungsi, alasan, dan dependensi tiap paket; menyerahkan daftar paket ke A1 untuk diterapkan; menyusun catatan A3 dan hasil verifikasi (runc --version, ip a, cgget -h) yang diuji bersama Nirga di VirtualBox-nya | tahap2/docs/A3-rootfs-dan-paket.md, screenshot verifikasi, commit git log --author="streak" |
 
 ## Catatan kendala dan pembelajaran
 
@@ -36,6 +37,24 @@
 
 Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan opsi namespace (misalnya `USER_NS`) perlu dicek bila dibutuhkan.
 
+## A3 Kendala dan Pembelajaran
+
+### Kendala
+- Menunggu giliran build. Pengerjaan A3 bergantung pada A1 yang menjalankan build. Pada saat yang sama A1 masih mengerjakan konfigurasi kernel dari A2, sehingga paket A3 baru bisa diterapkan dan diuji setelah itu.
+- Menemukan informasi paket. Nama opsi, dependensi, dan fungsi tiap paket harus dicari di file Config.in pada folder package/ di repo Buildroot. Pada awalnya sulit memahami bagian depends on, select, dan help.
+- Dependensi paket. runc membutuhkan Go dan toolchain dengan thread, iproute2 membutuhkan MMU dan header kernel minimal 3.4, sedangkan libcgroup membutuhkan toolchain dengan C++ dan thread. Opsi libcgroup tools juga harus diaktifkan terpisah, kalau tidak perintah cgroup tidak ada di sistem.
+- Pengujian cgroup. Saat menjalankan cgget -h muncul pesan bahwa /proc/cgroups hanya menampilkan controller v1. Untuk melihat controller v2, cgroup2 perlu dipasang manual (mount -t cgroup2 none /sys/fs/cgroup), sehingga muncul controller cpu, memory, dan pids.
+- Lingkungan pengujian. Pengujian dimulai di laptop saya lalu diselesaikan di laptop Nirga (nirga-VirtualBox), sehingga nama mesin pada screenshot berbeda dengan nama saya.
+- Memasukkan bukti ke GitHub. Foto yang diseret langsung ke dalam tabel Markdown merusak tampilan tabel, sehingga bukti dibuat per bagian dengan judul, hasil, dan foto di bawahnya.
+
+### Pembelajaran
+- Memilih paket harus mengikuti use case. Untuk sistem container, saya memilih runc (menjalankan container), iproute2 (jaringan), dan libcgroup (mengelola cgroup), lengkap dengan alasan pemilihannya.
+- Setiap paket Buildroot punya file Config.in yang berisi nama opsi (BR2_PACKAGE_...), dependensi, dan penjelasan fungsi, sehingga bisa dicek sebelum build.
+- Pilihan paket memengaruhi bagian lain. runc dan libcgroup butuh dukungan namespace dan cgroup di kernel, jadi saya perlu berkoordinasi dengan A2 agar fitur itu tidak dimatikan saat kernel diperkecil. Paket seperti runc juga menambah waktu build karena membutuhkan Go.
+- Mengaktifkan paket di menuconfig tidak otomatis membangunnya. Build baru berjalan setelah perintah make dijalankan, dan menggabungkan perubahan beberapa tim dalam satu kali build menghemat waktu.
+- Hasil kerja harus dibuktikan. Verifikasi dengan runc --version, ip a, dan cgget -h menunjukkan paket benar-benar terpasang dan berjalan di sistem, bukan hanya tercatat di konfigurasi.
+- Kerja tim membutuhkan komunikasi dan pencatatan yang jelas, termasuk siapa mengerjakan apa pada pengujian.
+  
 ## A4: Kendala dan pembelajaran
 
 - Skrip boot `S99kontaineros` sempat `Permission denied` saat sistem menyala dan mati karena belum punya izin eksekusi. Diperbaiki dengan `chmod +x`, lalu build ulang. Pembelajaran: isi `overlay/` disalin apa adanya ke rootfs, jadi izin file harus benar sebelum build.
