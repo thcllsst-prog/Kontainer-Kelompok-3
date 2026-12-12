@@ -8,6 +8,7 @@
 | Siti Fauziah Amalia | 251011031 | stfauziahamalia | A1 Builder | Menyiapkan lingkungan (VirtualBox, Ubuntu, alat build); mengambil Buildroot dan memilih versi 2026.11; menjalankan build pertama dari defconfig QEMU (sempat terhenti karena disk penuh, lalu dilanjutkan); membuktikan sistem bisa boot di QEMU (login root); menyimpan defconfig kelompok ke tahap2/defconfig; menulis dan menguji run.sh, lalu menguji dari clone repo yang bersih; menulis .gitignore; mencatat perintah yang dipakai | tahap2/defconfig, .gitignore, build.log, screenshot boot QEMU, commit `git log --author="streak"` |
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menyiapkan lingkungan, menjalankan build pertama dari defconfig QEMU, menyimpan defconfig, mengetes run.sh, mencatat perintah yang di pakai | defconfig, run.sh, docs/CATATAN-A1.md |
 | Nia Ramadhani | 251011046 | NiaRamadhaniWajoo | A2 Kernel | Menganalisis konfigurasi kernel bawaan QEMU x86_64 (Linux 6.18.7); mematikan fitur yang tidak dipakai di QEMU dalam 6 putaran (sound, hwmon, VHOST, Surface, USB, HID, SATA, Ethernet, filesystem jaringan dan khusus) dengan uji boot tiap putaran; ukuran kernel turun dari 6.644.736 menjadi 5.972.992 byte (hemat 10,11%); memastikan modul, cgroup, devtmpfs, virtio, dan ext4 tetap aktif untuk Bagian B; mencatat fitur dan alasannya. Perintah build dijalankan di VM A1 | tahap2/kernel/linux.config, tahap2/kernel/catatan.md, commit `git log --author="AKUN-GITHUB-MU"` | 
+| Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menerapkan bahan A3 dan A4, build ulang (C++ dan libcgroup aktif), memperbaiki path overlay, menguji runc, ip, dan cgroup v2 di QEMU, menyimpan defconfig terbaru | tahap2/defconfig, docs/CATATAN-A1.md | 
 
 ## Catatan kendala dan pembelajaran
 
@@ -15,6 +16,9 @@
 - Build sempat terhenti di tengah jalan, lalu dilanjutkan dengan make -j2 2>&1 | tee -a build.log
 - git clone sempat gagal karena memiliki link repo yang salah dan passsword akun, bukan token. Di perbaiki dengan link repo asli dan Personal Acces Token
 - git commit sempat bilang "nothing to commit" karena defconfig dan run.sh sudah ada di repo
+- Build ulang setelah menambah paket A3. libcgroup butuh C++ support di toolchain, jadi toolchain dibangun ulang
+- Build gagal di target-finalize karena path overlay di fragment salah. Diperbaiki dengan path penuh ke repo
+- Verifikasi di QEMU: runc --version, ip a, dan cgroup v2 harus di-mount manual (mount -t cgroup2 none /sys/fs/cgroup)
 
 # A2: Kendala dan Pembelajaran
 
