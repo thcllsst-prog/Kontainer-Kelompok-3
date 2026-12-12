@@ -11,7 +11,6 @@
 | Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menerapkan bahan A3 dan A4, build ulang (C++ dan libcgroup aktif), memperbaiki path overlay, menguji runc, ip, dan cgroup v2 di QEMU, menyimpan defconfig terbaru | tahap2/defconfig, docs/CATATAN-A1.md | 
 | Siti Fauziah Amalia | 251011031 | stfauziahamalia | A2 Kernel (membantu) | Membantu A2: menjalankan perintah build kernel (make linux-menuconfig, make, pengukuran ukuran bzImage) di VM A1 sesuai konfigurasi yang disiapkan A2, lalu menguji boot hasilnya di QEMU | build.log di VM A1, ukuran bzImage sebelum dan sesudah, screenshot boot QEMU |
 | Nadilla Rahma Idris | 251011019 | ndilla019 | A4 Kustomisasi | Membuat folder `overlay/` berisi skrip boot `S99kontaineros` yang mencatat info boot (waktu, hostname, kernel, pengguna) ke `/var/log/kontaineros-boot.log`; membuat `users-table` untuk pengguna non-root `dev` (format `makeusers`); menyiapkan opsi hostname `kelompok3`, banner login, `BR2_ROOTFS_OVERLAY`, dan `BR2_ROOTFS_USERS_TABLES`; menguji hasil build di QEMU (banner muncul, skrip boot jalan, `dev` bukan root dan ditolak saat membaca `/etc/shadow`); memperbaiki skrip boot yang sempat `Permission denied` dengan memberi izin eksekusi lalu build ulang | `tahap2/overlay/`, `tahap2/users-table`, screenshot boot QEMU, screenshot `whoami`/`id` dan `/etc/shadow`, commit `git log --author="streak"`|
-| Nirga Hayu Saputri | 251011047 | Nirganaaaaa | A1 Builder | Menerapkan bahan A3 dan A4, build ulang (C++ dan libcgroup aktif), memperbaiki path overlay, menguji runc, ip, dan cgroup v2 di QEMU, menyimpan defconfig terbaru | tahap2/defconfig, docs/CATATAN-A1.md |
 
 ## Catatan kendala dan pembelajaran
 
@@ -20,9 +19,6 @@
 - git clone sempat gagal karena memiliki link repo yang salah dan passsword akun, bukan token. Di perbaiki dengan link repo asli dan Personal Acces Token
 - git commit sempat bilang "nothing to commit" karena defconfig dan run.sh sudah ada di repo
 - Build ulang setelah menambah paket A3. libcgroup butuh C++ support di toolchain, jadi toolchain dibangun ulang
-- Build gagal di target-finalize karena path overlay di fragment salah. Diperbaiki dengan path penuh ke repo
-- Verifikasi di QEMU: runc --version, ip a, dan cgroup v2 harus di-mount manual (mount -t cgroup2 none /sys/fs/cgroup)
-- - Build ulang setelah menambah paket A3. libcgroup butuh C++ support di toolchain, jadi toolchain dibangun ulang
 - Build gagal di target-finalize karena path overlay di fragment salah. Diperbaiki dengan path penuh ke repo
 - Verifikasi di QEMU: runc --version, ip a, dan cgroup v2 harus di-mount manual (mount -t cgroup2 none /sys/fs/cgroup)
 
