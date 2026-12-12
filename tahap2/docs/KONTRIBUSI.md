@@ -36,6 +36,15 @@
 
 Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan opsi namespace (misalnya `USER_NS`) perlu dicek bila dibutuhkan.
 
+## A4: Kendala dan pembelajaran
+
+- Skrip boot `S99kontaineros` sempat `Permission denied` saat sistem menyala dan mati karena belum punya izin eksekusi. Diperbaiki dengan `chmod +x`, lalu build ulang. Pembelajaran: isi `overlay/` disalin apa adanya ke rootfs, jadi izin file harus benar sebelum build.
+- Perubahan di `overlay/` atau `users-table` tidak langsung terlihat di sistem. Harus build ulang (`make`) supaya disalin ke rootfs.
+- Format `users-table` mengikuti aturan `makeusers` (nama, UID, grup, GID, password, home, shell, grup tambahan, keterangan). Password awal masih berupa teks bawaan, jadi perlu diganti sebelum dipakai.
+- Sempat salah ketik perintah: nama folder `Kontainer-Kelompok-3` ditulis huruf kecil, titik pada `.config` hilang, dan dua perintah tergabung dalam satu baris. Pembelajaran: Linux membedakan huruf besar dan kecil, dan tombol Tab membantu mengisi nama otomatis.
+- `run.sh` mencari folder `buildroot` di lokasi yang salah, sehingga gagal dijalankan. Sementara sistem dinyalakan lewat `start-qemu.sh`, lalu `run.sh` diperbaiki.
+- Upload lewat web GitHub tidak menyimpan izin eksekusi. Setelah clone repo, jalankan `chmod +x tahap2/overlay/etc/init.d/S99kontaineros` sebelum build.
+
 ## Pembelajaran
 
 1. Opsi kernel bernilai `y` (masuk ke `bzImage`), `m` (modul), atau tidak dibangun; mengecilkan kernel berarti mematikan opsi yang tidak dipakai.
@@ -46,5 +55,5 @@ Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan ops
   
 ## Penggunaan alat bantu AI (wajib dideklarasikan)
 - Dibantu Claude untuk menjelaskan langkah git (clone, config, commit, push), membaca peran error di terminal, dan merapikan catatan perintah. Menjalankan build Buildroot, menyimpan defconfig, dan menguji boot di QEMU dikerjakan sendiri.
-
 - Claude (Anthropic) dipakai sebagai bantuan belajar dan penyusunan catatan. Semua perubahan dijalankan dan diuji sendiri di VM.
+- Claude (Anthropic) dipakai untuk menjelaskan langkah kerja A1 dan A4 dengan bahasa yang lebih sederhana, membantu membaca pesan error dari tangkapan layar terminal, menyusun contoh isi skrip boot dan perintah pengujian, serta menyusun draf isian tabel kontribusi dan catatan kendala. Semua perintah dijalankan dan diuji sendiri di VirtualBox dan QEMU, dan hasilnya diverifikasi lewat tangkapan layar.
