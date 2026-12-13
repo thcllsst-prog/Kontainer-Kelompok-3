@@ -1,0 +1,7 @@
+# Tampilan KontainerOS: tema gelap-biru, ikon, font, banner terminal.
+# Daftar ini dipisah supaya mudah dibuang bila ada nama paket yang tidak ditemukan.
+arc-theme
+papirus-icon-theme
+fonts-inter
+fonts-jetbrains-mono
+neofetch

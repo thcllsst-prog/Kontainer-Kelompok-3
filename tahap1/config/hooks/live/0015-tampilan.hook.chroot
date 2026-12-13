@@ -1,0 +1,27 @@
+#!/bin/sh
+# Tampilan KontainerOS: latar layar login, panel, terminal, dan prompt.
+# Berjalan setelah 0010-branding (yang membuat wallpaper.png dan logo PNG).
+# Berkas sumbernya ada di /usr/share/kontaineros/tampilan/ (tanpa nama berawalan titik,
+# supaya aman diunggah lewat web GitHub), lalu disalin ke /etc/skel untuk pengguna baru.
+set -e
+
+SRC=/usr/share/kontaineros/tampilan
+BGDIR=/usr/share/backgrounds/kontaineros
+SKEL=/etc/skel/.config/xfce4
+
+# --- Latar layar login (SVG -> PNG) ---
+if command -v rsvg-convert >/dev/null 2>&1 && [ -f "$BGDIR/login.svg" ]; then
+	rsvg-convert -w 1920 -h 1080 "$BGDIR/login.svg" -o "$BGDIR/login.png"
+fi
+# Cadangan: bila login.png gagal dibuat, pakai wallpaper agar layar login tidak polos
+[ -f "$BGDIR/login.png" ] || cp "$BGDIR/wallpaper.png" "$BGDIR/login.png" 2>/dev/null || true
+
+# --- Panel dan terminal untuk pengguna baru ---
+mkdir -p "$SKEL/xfconf/xfce-perchannel-xml" "$SKEL/terminal"
+cp "$SRC/xfce4-panel.xml" "$SKEL/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+cp "$SRC/terminalrc" "$SKEL/terminal/terminalrc"
+
+# --- Prompt berwarna dan banner (ditambahkan di akhir .bashrc bawaan) ---
+if ! grep -q 'Tampilan KontainerOS' /etc/skel/.bashrc 2>/dev/null; then
+	cat "$SRC/bashrc-tambahan.sh" >> /etc/skel/.bashrc
+fi

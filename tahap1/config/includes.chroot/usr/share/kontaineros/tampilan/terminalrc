@@ -1,0 +1,18 @@
+[Configuration]
+FontName=JetBrains Mono 11
+MiscDefaultGeometry=110x30
+MiscMenubarDefault=FALSE
+MiscConfirmClose=TRUE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+ScrollingLines=10000
+CommandLoginShell=TRUE
+ColorForeground=#d6e4f5
+ColorBackground=#0b1626
+ColorCursor=#38bdf8
+ColorCursorUseDefault=FALSE
+ColorSelection=#ffffff
+ColorSelectionBackground=#1e4a7a
+ColorSelectionUseDefault=FALSE
+ColorPalette=#1b2a41;#f07178;#8bd5a0;#f5d58a;#5aa9f2;#b794f6;#38bdf8;#cdd9e8;#3b5272;#ff8f96;#a6e3b4;#ffe3a3;#7dbdf7;#cdb2fb;#67d4fb;#ffffff
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.94
