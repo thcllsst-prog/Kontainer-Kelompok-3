@@ -1,7 +1,8 @@
-# Tampilan KontainerOS: tema gelap-biru, ikon, font, banner terminal.
+# Tampilan KontainerOS: tema gelap-biru, ikon, font, menu aplikasi, banner terminal.
 # Daftar ini dipisah supaya mudah dibuang bila ada nama paket yang tidak ditemukan.
 arc-theme
 papirus-icon-theme
 fonts-inter
 fonts-jetbrains-mono
 neofetch
+xfce4-whiskermenu-plugin

@@ -7,13 +7,15 @@ cd "$(dirname "$0")/config/includes.chroot"
 
 echo "[1/4] Memasang paket tampilan..."
 sudo apt-get update
-sudo apt-get install -y arc-theme papirus-icon-theme fonts-inter fonts-jetbrains-mono neofetch librsvg2-bin
+sudo apt-get install -y arc-theme papirus-icon-theme fonts-inter fonts-jetbrains-mono neofetch \
+	xfce4-whiskermenu-plugin librsvg2-bin
 
 echo "[2/4] Menyalin berkas sistem..."
-sudo mkdir -p /usr/share/backgrounds/kontaineros /usr/share/kontaineros /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+sudo mkdir -p /usr/share/backgrounds/kontaineros /usr/share/kontaineros
 sudo cp -r usr/share/kontaineros/. /usr/share/kontaineros/
 sudo cp usr/share/backgrounds/kontaineros/*.svg /usr/share/backgrounds/kontaineros/
-sudo cp etc/xdg/xfce4/xfconf/xfce-perchannel-xml/*.xml /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/
+# tema, peluncur dock, dan pengaturan XFCE tingkat sistem (menggabung, tidak menghapus berkas lain)
+sudo cp -r etc/xdg/xfce4/. /etc/xdg/xfce4/
 sudo cp etc/lightdm/lightdm-gtk-greeter.conf /etc/lightdm/lightdm-gtk-greeter.conf
 for n in wallpaper login; do
 	sudo rsvg-convert -w 1920 -h 1080 "/usr/share/backgrounds/kontaineros/$n.svg" \
@@ -23,13 +25,15 @@ done
 echo "[3/4] Menerapkan ke pengguna $USER (berkas lama dicadangkan dengan akhiran .bak-*)..."
 D="$HOME/.config/xfce4"
 X="$D/xfconf/xfce-perchannel-xml"
-mkdir -p "$X" "$D/terminal"
-for f in "$X/xsettings.xml" "$X/xfwm4.xml" "$X/xfce4-panel.xml" "$D/terminal/terminalrc"; do
+mkdir -p "$X" "$D/terminal" "$D/panel"
+for f in "$X/xsettings.xml" "$X/xfwm4.xml" "$X/xfce4-panel.xml" \
+	"$D/terminal/terminalrc" "$D/panel/whiskermenu-1.rc"; do
 	if [ -f "$f" ]; then mv "$f" "$f.bak-$(date +%s)"; fi
 done
 cp etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml "$X/"
 cp usr/share/kontaineros/tampilan/xfce4-panel.xml "$X/"
 cp usr/share/kontaineros/tampilan/terminalrc "$D/terminal/"
+cp usr/share/kontaineros/tampilan/whiskermenu-1.rc "$D/panel/"
 
 echo "[4/4] Prompt dan banner terminal..."
 if ! grep -q 'Tampilan KontainerOS' "$HOME/.bashrc" 2>/dev/null; then
@@ -37,6 +41,6 @@ if ! grep -q 'Tampilan KontainerOS' "$HOME/.bashrc" 2>/dev/null; then
 fi
 
 echo
-echo "Selesai. Logout lalu login lagi untuk melihat layar login, panel, dan tema baru."
+echo "Selesai. WAJIB logout lalu login lagi (menu panel > Log Out) supaya panel dan tema baru aktif."
 echo "Buka terminal untuk melihat prompt dan banner."
-echo "Untuk membatalkan: pulihkan berkas *.bak-* di $X dan hapus blok 'Tampilan KontainerOS' dari ~/.bashrc."
+echo "Untuk membatalkan: pulihkan berkas *.bak-* di $X dan $D/panel, lalu hapus blok 'Tampilan KontainerOS' dari ~/.bashrc."

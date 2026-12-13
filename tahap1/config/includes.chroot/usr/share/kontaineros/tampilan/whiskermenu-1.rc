@@ -1,0 +1,12 @@
+button-icon=kontaineros-logo
+button-title=KontainerOS
+show-button-title=false
+show-button-icon=true
+launcher-show-name=true
+launcher-show-description=false
+launcher-show-tooltip=true
+item-icon-size=3
+category-icon-size=1
+menu-opacity=96
+menu-width=440
+menu-height=520
