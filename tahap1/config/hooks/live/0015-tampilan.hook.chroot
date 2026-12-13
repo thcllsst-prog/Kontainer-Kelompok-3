@@ -22,6 +22,9 @@ cp "$SRC/xfce4-panel.xml" "$SKEL/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
 cp "$SRC/terminalrc" "$SKEL/terminal/terminalrc"
 cp "$SRC/whiskermenu-1.rc" "$SKEL/panel/whiskermenu-1.rc"
 
+# Peluncur dock dibuat dari berkas .desktop bawaan aplikasi (ikon berupa jalur berkas langsung)
+sh "$SRC/pasang-peluncur.sh" "$SKEL/panel"
+
 # --- Prompt berwarna dan banner (ditambahkan di akhir .bashrc bawaan) ---
 if ! grep -q 'Tampilan KontainerOS' /etc/skel/.bashrc 2>/dev/null; then
 	cat "$SRC/bashrc-tambahan.sh" >> /etc/skel/.bashrc

@@ -14,7 +14,7 @@ echo "[2/4] Menyalin berkas sistem..."
 sudo mkdir -p /usr/share/backgrounds/kontaineros /usr/share/kontaineros
 sudo cp -r usr/share/kontaineros/. /usr/share/kontaineros/
 sudo cp usr/share/backgrounds/kontaineros/*.svg /usr/share/backgrounds/kontaineros/
-# tema, peluncur dock, dan pengaturan XFCE tingkat sistem (menggabung, tidak menghapus berkas lain)
+# tema dan pengaturan XFCE tingkat sistem (menggabung, tidak menghapus berkas lain)
 sudo cp -r etc/xdg/xfce4/. /etc/xdg/xfce4/
 sudo cp etc/lightdm/lightdm-gtk-greeter.conf /etc/lightdm/lightdm-gtk-greeter.conf
 for n in wallpaper login; do
@@ -34,6 +34,7 @@ cp etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml etc/xdg/xfce4/xfconf/x
 cp usr/share/kontaineros/tampilan/xfce4-panel.xml "$X/"
 cp usr/share/kontaineros/tampilan/terminalrc "$D/terminal/"
 cp usr/share/kontaineros/tampilan/whiskermenu-1.rc "$D/panel/"
+sh usr/share/kontaineros/tampilan/pasang-peluncur.sh "$D/panel"
 
 echo "[4/4] Prompt dan banner terminal..."
 if ! grep -q 'Tampilan KontainerOS' "$HOME/.bashrc" 2>/dev/null; then
