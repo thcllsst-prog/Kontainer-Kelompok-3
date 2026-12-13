@@ -17,12 +17,21 @@
 ## Catatan kendala dan pembelajaran
 
 # A1: Kendala dan pembelajaran
+
+### Kendala
 - Build sempat terhenti di tengah jalan, lalu dilanjutkan dengan make -j2 2>&1 | tee -a build.log
 - git clone sempat gagal karena memiliki link repo yang salah dan passsword akun, bukan token. Di perbaiki dengan link repo asli dan Personal Acces Token
 - git commit sempat bilang "nothing to commit" karena defconfig dan run.sh sudah ada di repo
 - Build ulang setelah menambah paket A3. libcgroup butuh C++ support di toolchain, jadi toolchain dibangun ulang
 - Build gagal di target-finalize karena path overlay di fragment salah. Diperbaiki dengan path penuh ke repo
 - Verifikasi di QEMU: runc --version, ip a, dan cgroup v2 harus di-mount manual (mount -t cgroup2 none /sys/fs/cgroup)
+
+### Pembelajaran
+1. Opsi kernel bernilai `y` (masuk ke `bzImage`), `m` (modul), atau tidak dibangun; mengecilkan kernel berarti mematikan opsi yang tidak dipakai.
+2. Matikan satu kelompok fitur per putaran dan uji boot tiap kali, agar penyebab masalah langsung ketahuan.
+3. Nomor build di `uname -a` (`#4`, `#5`, `#6`) naik setiap kernel dikompilasi ulang; nomor sama berarti tidak ada kode yang berubah.
+4. Keputusan didasarkan pada perintah QEMU di `readme.txt`: disk dan jaringan memakai virtio, jadi SATA dan Ethernet fisik aman dimatikan.
+5. Konfigurasi bawaan Buildroot sudah ramping, sehingga penghematan 10,11% sudah mendekati batas aman.
 
 # A2: Kendala dan Pembelajaran
 
@@ -65,6 +74,14 @@ Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan ops
 - `run.sh` mencari folder `buildroot` di lokasi yang salah, sehingga gagal dijalankan. Sementara sistem dinyalakan lewat `start-qemu.sh`, lalu `run.sh` diperbaiki.
 - Upload lewat web GitHub tidak menyimpan izin eksekusi. Setelah clone repo, jalankan `chmod +x tahap2/overlay/etc/init.d/S99kontaineros` sebelum build.
 
+## B2: Kendala dan Pembelajaran
+
+### Kendala
+- Saat pengujian awal pada image lama, muncul unshare: not found ketika menjalankan unshare -u -p -n -f sh karena applet unshare belum aktif di BusyBox[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span). Hal ini dilaporkan ke A1/tim, lalu A1 mengaktifkan CONFIG_UNSHARE dan menyediakan image baru (images-FINAL-v2-unshare.tar.gz) untuk pengujian ulang serta meminta A3/koordinator menambahkan CONFIG_UNSHARE=y ke konfigurasi/fragment di repo[span_5](start_span)[span_5](end_span).
+
+### Pembelajaran
+- Memahami alur pengujian modul kernel di QEMU, pembacaan informasi namespace/cgroup, serta pentingnya sinkronisasi konfigurasi image antarbagian dalam tim[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
+
 ## Pembelajaran
 
 1. Opsi kernel bernilai `y` (masuk ke `bzImage`), `m` (modul), atau tidak dibangun; mengecilkan kernel berarti mematikan opsi yang tidak dipakai.
@@ -77,3 +94,4 @@ Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan ops
 - Dibantu Claude untuk menjelaskan langkah git (clone, config, commit, push), membaca peran error di terminal, dan merapikan catatan perintah. Menjalankan build Buildroot, menyimpan defconfig, dan menguji boot di QEMU dikerjakan sendiri.
 - Claude (Anthropic) dipakai sebagai bantuan belajar dan penyusunan catatan. Semua perubahan dijalankan dan diuji sendiri di VM.
 - Claude (Anthropic) dipakai untuk menjelaskan langkah kerja A1 dan A4 dengan bahasa yang lebih sederhana, membantu membaca pesan error dari tangkapan layar terminal, menyusun contoh isi skrip boot dan perintah pengujian, serta menyusun draf isian tabel kontribusi dan catatan kendala. Semua perintah dijalankan dan diuji sendiri di VirtualBox dan QEMU, dan hasilnya diverifikasi lewat tangkapan layar.
+- Sebagian penyusunan draf dokumentasi dan langkah kerja dibantu oleh AI (Gemini), dan seluruh perintah, hasil pengujian, serta pengecekan dilakukan dan diverifikasi secara mandiri.
