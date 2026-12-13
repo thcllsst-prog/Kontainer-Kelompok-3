@@ -6,7 +6,7 @@
 
 | Nama | NIM | Akun Git | Peran utama |
 |---|---|---|---|
-| Nurkayla Safitri | 251011005 | thcllsst-prog | Koordinator kelompok. Tahap 1: konfigurasi live-build, build ISO, dan tampila KontainerOS |
+| Nurkayla Safitri | 251011005 | thcllsst-prog | Koordinator kelompok. Tahap 1: konfigurasi live-build, build ISO, dan tampilan KontainerOS |
 | Siti Fauziah Amalia | 251011031 | stfauziahamalia | Tahap 2, A1 Builder (build Buildroot dan run.sh) |
 | Nirga Hayu Saputri | 251011047 | 	Nirganaaaaa | Tahap 2, A1 Builder (build ulang dan pengujian di QEMU) |
 | Nia Ramadhani	| 251011046 | NiaRamadhaniWajoo | Tahap 2, A2 Kernel (konfigurasi dan ukuran kernel) |
