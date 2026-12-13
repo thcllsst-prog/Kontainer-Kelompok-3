@@ -14,7 +14,7 @@ Menguji pemuatan dan pelepasan modul kernel di QEMU serta memeriksa informasi na
 - dmesg | tail
 
 ## Hasil
-Keluaran cat /dev/nsinfo:
+Keluaran `cat /dev/nsinfo`:
 - PID (global): 128
 - PID (namespace): 128
 - Comm: cat
@@ -27,10 +27,10 @@ Keluaran cat /dev/nsinfo:
 - cgroup ns: 4026531835
 - cgroup: /
 
-Keluaran dmesg:
+Keluaran `dmesg`:
 - kontaineros_nsinfo: loading out-of-tree module taints kernel.
 - nsinfo: dimuat
 - nsinfo: dilepas
 
 ## Kendala dan cara mengatasinya
-- Muncul unshare: not found saat menjalankan
+- Muncul `unshare: not found` saat menjalankan
