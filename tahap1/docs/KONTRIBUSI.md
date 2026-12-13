@@ -6,9 +6,14 @@
 
 | Nama | NIM | Akun Git | Peran utama |
 |---|---|---|---|
-| Nurkayla Safitri | 251011005 | thcllsst-prog | Tahap 1: konfigurasi live-build dan build ISO |
-| ISI_NAMA_2 | ISI_NIM | ISI_USERNAME_GITHUB | Tahap 2 Bagian A: Buildroot dasar |
-| ISI_NAMA_3 | ISI_NIM | ISI_USERNAME_GITHUB | Tahap 2 Bagian B: modifikasi kernel (B3) |
+| Nurkayla Safitri | 251011005 | thcllsst-prog | Koordinator kelompok. Tahap 1: konfigurasi live-build, build ISO, dan tampila KontainerOS |
+| Siti Fauziah Amalia | 251011031 | stfauziahamalia | Tahap 2, A1 Builder (build Buildroot dan run.sh) |
+| Nirga Hayu Saputri | 251011047 | 	Nirganaaaaa | Tahap 2, A1 Builder (build ulang dan pengujian di QEMU) |
+| Nia Ramadhani	| 251011046 | NiaRamadhaniWajoo | Tahap 2, A2 Kernel (konfigurasi dan ukuran kernel) |
+| Nur Fadillah | 251011115 | 	nurfadillah9229-rgb | Tahap 2, A3 Rootfs dan paket |
+| Nadilla Rahma Idris | 251011019 | ndilla019 | Tahap 2, A4 Kustomisasi (overlay, banner, pengguna non-root) | 
+| Bintang | 251011130 | bintanggg277 | Tahap 2, B1 Kode modul kernel |
+| Suhartini | 251011044 | Tittie01 | Tahap 2, B2 Uji modul kernel |
 
 ## Rincian kontribusi
 
@@ -18,6 +23,7 @@
 | 14-15 Nov 2026 | Nurkayla Safitri | Menguji ISO v2 di VirtualBox: boot live, instal ke disk, boot dari disk; menemukan bug paket 'user-setup' dan 'apparmor' | 'docs/PAKET.md' (bagian dampak '--apt-recommends false') |
 | 16 Nov 2026 | Nurkayla Safitri | Membangun ISO v3 dengan perbaikan paket, wallpaper, dan skrip 'kontaineros-collect-data.sh' | 'config/package-lists/', 'config/includes.chroot/usr/local/bin/' |
 | 18 Nov 2026 | Nurkayla Safitri | Menguji ISO v3 (live, Docker, Podman), membuat repo Github, dan mengunggah konfigurasi Tahap 1 | repositori ini |
+| 13 Des 2026 | Nurkayla Safitri | Merancang dan menguji tampilan KontainerOS: layar login (LightDM), wallpaper dan latar login, panel atas, dock peluncur, menu aplikasi Whisker, tema Arc-Dark dan ikon Papirus, warna terminal, prompt, dan banner. Membuat skrip uji-tampilan.sh agar tampilan bisa dicoba di VM tanpa membangun ulang ISO, dan menguji serta memperbaiki ikon dock langsung di VM | tahap1/docs/TAMPILAN.md, tahap1/uji-tampilan.sh, tahap1/config/ (hook 0015-tampilan, folder tampilan/) |
 
 ## Catatan kendala dan pembelajaran Tahap 1
 
