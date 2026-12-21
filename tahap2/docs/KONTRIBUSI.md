@@ -79,6 +79,11 @@ Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan ops
 
 ### Kendala
 - Saat pengujian awal pada image lama, muncul unshare: not found ketika menjalankan unshare -u -p -n -f sh karena applet unshare belum aktif di BusyBox[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span). Hal ini dilaporkan ke A1/tim, lalu A1 mengaktifkan CONFIG_UNSHARE dan menyediakan image baru (images-FINAL-v2-unshare.tar.gz) untuk pengujian ulang serta meminta A3/koordinator menambahkan CONFIG_UNSHARE=y ke konfigurasi/fragment di repo[span_5](start_span)[span_5](end_span).
+- Arsip images-FINAL-v2-unshare.tar.gz tidak ada di ~/Downloads saat diekstrak.
+- rootfs.ext2 bawaan belum memuat kontaineros_nsinfo.ko.
+- Sempat ada typo perintah/opsi QEMU (seperti -netnic, dan mode=virtto).
+- Link gambar sempat 404 karena beda ekstensi (.jpg vs .jpeg).
+- rmmod kontaineros_nsinfo dan dmesg | tail belum sempat di-screenshot.
 
 ### Pembelajaran
 - Memahami alur pengujian modul kernel di QEMU, pembacaan informasi namespace/cgroup, serta pentingnya sinkronisasi konfigurasi image antarbagian dalam tim[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
@@ -90,14 +95,10 @@ Masih perlu dikonfirmasi ke Tim B dan A3: overlayfs nonaktif sejak awal, dan ops
 3. Nomor build di `uname -a` (`#4`, `#5`, `#6`) naik setiap kernel dikompilasi ulang; nomor sama berarti tidak ada kode yang berubah.
 4. Keputusan didasarkan pada perintah QEMU di `readme.txt`: disk dan jaringan memakai virtio, jadi SATA dan Ethernet fisik aman dimatikan.
 5. Konfigurasi bawaan Buildroot sudah ramping, sehingga penghematan 10,11% sudah mendekati batas aman.
-
-## Kendala dan Pembelajaran
-- **File arsip tidak ditemukan saat ekstrak:** perintah `tar -xzvf images-FINAL-v2-unshare.tar.gz` gagal karena file belum ada di `~/Downloads`, sehingga pengujian langsung memakai salinan `images/rootfs.ext2` menjadi `rootfs-uji.ext2`.
-- **Modul belum ada di rootfs baru:** image bawaan belum memuat `kontaineros_nsinfo.ko`, jadi perlu di-mount loop (`sudo mount -o loop`) dan disalin ke `/lib/modules/` lalu di-`umount` sebelum booting QEMU.
-- **Typo perintah & opsi QEMU:** salah ketik seperti `sudcp`, `-netnic,`, dan `mode=virtto` sempat memicu error sebelum diperbaiki menjadi `-net nic,model=virtio`.
-- **Verifikasi isolasi namespace:** `mount -t proc proc /proc` wajib dijalankan di shell QEMU agar `cat /dev/nsinfo` terbaca akurat, dan terlihat peralihan dari PID global `37` / hostname `(none)` ke PID global `42` (PID ns `4`) / hostname `kontainer` setelah `unshare -u -p -n -m -f sh`.
-- **Konsistensi nama file di GitHub:** ekstensi upload `nsinfo-qemu.jpeg` harus sama persis dengan tautan di Markdown agar tidak 404.
-- **Catatan lanjutan:** pengujian `rmmod kontaineros_nsinfo` dan `dmesg | tail` belum sempat di-screenshot pada sesi ini[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).
+6. Pakai salinan rootfs-uji.ext2 yang di-mount loop untuk menyisipkan .ko ke /lib/modules/ sebelum boot QEMU.
+7. Jalankan mount -t proc proc /proc di shell QEMU sebelum membaca /dev/nsinfo.
+8. Isolasi namespace terverifikasi dari PID global 37 ((none)) ke PID global 42 / PID ns 4 (kontainer) setelah unshare -u -p -n -m -f sh.
+9. Samakan persis nama & ekstensi file upload (nsinfo-qemu.jpeg) dengan referensi di Markdown.
 
 ## Penggunaan alat bantu AI (wajib dideklarasikan)
 - Dibantu Claude untuk menjelaskan langkah git (clone, config, commit, push), membaca peran error di terminal, dan merapikan catatan perintah. Menjalankan build Buildroot, menyimpan defconfig, dan menguji boot di QEMU dikerjakan sendiri.
