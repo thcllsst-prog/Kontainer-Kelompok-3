@@ -45,4 +45,4 @@ Keluaran `dmesg`:
 - rmmod & dmesg | tail: belum sempat di-screenshot di sesi ini.
 
 ## Bukti Screenshot
-![Hasil uji nsinfo sebelum dan sesudah unshare](nsinfo-qemu.jpg)
+![Hasil uji nsinfo sebelum dan sesudah unshare](nsinfo-qemu.jpeg)
