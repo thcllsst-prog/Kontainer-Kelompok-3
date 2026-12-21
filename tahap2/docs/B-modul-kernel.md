@@ -43,3 +43,6 @@ Keluaran `dmesg`:
 - Sebelum unshare: PID global 37, PID ns 37, Hostname (none), uts ns: 4026531838, pid ns: 4026531836, net ns: 4026531833.
 - Sesudah unshare -u -p -n -m -f sh + hostname kontainer: PID global 42, PID ns 4, Hostname kontainer, uts ns: 4026532102, pid ns: 4026532103, net ns: 4026532104.
 - rmmod & dmesg | tail: belum sempat di-screenshot di sesi ini.
+
+## Bukti Screenshot
+![Hasil uji nsinfo sebelum dan sesudah unshare](nsinfo-qemu.jpg)
