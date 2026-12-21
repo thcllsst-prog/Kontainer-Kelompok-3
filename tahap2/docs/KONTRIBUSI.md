@@ -14,6 +14,7 @@
 | Nur Fadillah | 251011115 | nurfadillah9229-rgb | A3 Rootfs dan paket | Memastikan sistem init (BusyBox init); memilih paket sesuai use case container: runc, iproute2, libcgroup (beserta libcgroup tools); mencatat nama opsi Buildroot, fungsi, alasan, dan dependensi tiap paket; menyerahkan daftar paket ke A1 untuk diterapkan; menyusun catatan A3 dan hasil verifikasi (runc --version, ip a, cgget -h) yang diuji bersama Nirga di VirtualBox-nya | tahap2/docs/A3-rootfs-dan-paket.md, screenshot verifikasi, commit git log --author="streak" |
 | Suhartini | 251011044 | Tittie01 | B2 uji Modul | Menjalankan uji modul di QEMU, mencatat hasil cat /dev/nsinfo dan dmesg, serta membuat dokumentasi dan upload screenshot |  tahap2/docs/B-modul-kernel.md dan screenshot di folder tahap2/docs/ |
 | Bintang | 251011130 | bintanggg277 | B1 Kode Modul | Melengkapi modul /dev/nsinfo (info namespace dan cgroup), kompilasi dan uji di QEMU (build sementara A1+A2) | tahap2/module/kontaineros_nsinfo.c, commit `git log --author=bintanggg277` |
+| Suhartini | 251011044 | Tittie01 | B2 Uji Modul | Uji modul kontaineros_nsinfo.ko di QEMU dengan rootfs-uji.ext2 (mount & injeksi .ko ke /lib/modules/), verifikasi cat /dev/nsinfo sebelum unshare (PID 37, hostname (none)) dan sesudah unshare -u -p -n -m -f sh + hostname kontainer (PID 42, PID ns 4), serta melengkapi dokumentasi | tahap2/docs/B-modul-kernel.md, tahap2/docs/nsinfo-qemu.jpeg |
 ## Catatan kendala dan pembelajaran
 
 # A1: Kendala dan pembelajaran
