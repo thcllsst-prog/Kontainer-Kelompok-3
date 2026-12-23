@@ -1,2 +1,3 @@
 Tahap 3 – Analisis perbandingan
 C-bagian-tahap1.md: data, diagram boot, dan analisis sisi Tahap 1
+C-bagian-tahap2.md: data, diagram boot, mekanisme modul kernel, dan analisis sisi Tahap 2 (Buildroot + QEMU)
