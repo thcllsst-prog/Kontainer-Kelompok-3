@@ -1,0 +1,26 @@
+== Tanggal ==
+Rab 23 Des 2026 08:58:30  WITA
+== Kernel ==
+6.1.0-55-amd64
+== RAM idle (MB) ==
+               total        used        free      shared  buff/cache   available
+Mem:            3896        1459        1696          12         754        2436
+Swap:            975           0         975
+== Jumlah paket ==
+774
+== Port terbuka ==
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                
+udp   UNCONN 0      0            0.0.0.0:40725      0.0.0.0:*    users:(("firefox-esr",pid=929,fd=135))
+tcp   LISTEN 0      4096       127.0.0.1:42399      0.0.0.0:*    users:(("containerd",pid=507,fd=9))   
+== Waktu boot ==
+Startup finished in 4.963s (kernel) + 6.444s (userspace) = 11.408s 
+graphical.target reached after 6.356s in userspace.
+== Disk ==
+Sistem Berkas  Besar   Isi  Sisa Isi% Dipasang di
+/dev/sda2        19G  4,6G   13G  27% /
+== Jumlah proses ==
+113
+== RAM idle ulang (semua aplikasi ditutup) ==
+               total        used        free      shared  buff/cache   available
+Mem:            3896         677        2665           1         767        3218
+Swap:            975           0         975
