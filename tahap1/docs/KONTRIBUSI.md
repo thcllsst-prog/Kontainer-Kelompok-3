@@ -1,7 +1,5 @@
 # Log Kontribusi - Kelompok 3 (Distro Pengembang Container)
 
-> Isi tabel ini dengan data anggota yang sebenarnya. Samakan dengan riwayat commit Git (`git log --author`).
-
 ## Anggota dan peran
 
 | Nama | NIM | Akun Git | Peran utama |
@@ -38,4 +36,4 @@
 Konfigurasi awal live-build, hook, dan skrip dibuat dengan bantuan Claude (Anthropic).
 Anggota kelompok menjalankan build, menguji ISO di VirtualBox, menemukan dan memperbaiki galat
 (paket yang hilang, nama monitor wallpaper, dsb.), dan mempelajari tiap berkas untuk demo.
-Sesuaikan paragraf ini dengan keadaan yang sebenarnya.
+
